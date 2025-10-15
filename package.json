@@ -1,5 +1,6 @@
 {
   "name": "prime-radiant",
+  "homepage": "https://nellie-dev.github.io/prime-radiant-softwares/",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -21,6 +22,7 @@
     "dotenv": "^17.2.3",
     "express": "^5.1.0",
     "framer-motion": "^12.23.22",
+    "gh-pages": "^6.3.0",
     "gsap": "^3.13.0",
     "lucide-react": "^0.544.0",
     "react": "^19.1.1",
