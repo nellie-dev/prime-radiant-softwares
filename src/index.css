@@ -1,0 +1,257 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Avenir';
+  src: url('/fonts/Avenir-Book.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Avenir Italic';
+  src: url('/fonts/Avenir-BookOblique.ttf') format('truetype');
+  font-weight: 500;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: 'Avenir';
+  src: url('/fonts/AvenirLTStd-Heavy.otf') format('opentype');
+  font-weight: 900;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Brush Signature';
+  src: url('/fonts/BrushSignature.ttf') format('truetype');
+  font-weight: 900;
+  font-style: normal;
+}
+
+.font-avenir-italic {
+  font-family: 'Avenir Italic', 'Avenir', sans-serif;
+  font-style: italic;
+}
+
+body::-webkit-scrollbar {
+  display: none; /* Chrome, Safari */
+}
+
+[id] {
+  scroll-margin-top: 6rem; 
+}
+ 
+  h1,
+  h2 {
+    font-family: 'Brush Signature', Script;
+  }
+
+ @keyframes twinkle {
+          0%, 100% { opacity: 0.2; }
+          50% { opacity: 1; }
+        }
+        
+        @keyframes float-diagonal {
+          0% {
+            transform: translate(0, 0) rotate(45deg);
+          }
+          100% {
+            transform: translate(100vw, -100vh) rotate(45deg);
+          }
+        }
+        
+        .animate-twinkle {
+          animation: twinkle 2s ease-in-out infinite;
+        }
+        
+        .animate-float-diagonal {
+          animation: float-diagonal 20s linear infinite;
+        }
+        
+        .animate-spin-slow {
+          animation: spin 12s linear infinite;
+        }
+        
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        
+        .paint-stroke {
+          stroke-dasharray: 300;
+          stroke-dashoffset: 300;
+          animation: paint 2s ease-in-out infinite;
+        }
+        
+        @keyframes paint {
+          0% {
+            stroke-dashoffset: 300;
+          }
+          50% {
+            stroke-dashoffset: 0;
+          }
+          100% {
+            stroke-dashoffset: -300;
+          }
+        }
+        
+/* Initial state for all cards */
+.animate-card {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.6s ease-out;
+}
+
+/* When visible, fade and slide in */
+.animate-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Shake animation for extra effect */
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+.shake-on-scroll {
+  animation: shake 0.5s ease-in-out;
+}
+
+/* Optional: fade-in-up animation (if you want instead of .visible) */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fadeInUp {
+  animation: fadeInUp 0.6s ease-out forwards;
+}       
+
+  @keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-2px); }
+  20%, 40%, 60%, 80% { transform: translateX(2px); }
+}
+
+.hover\:animate-shake:hover {
+  animation: shake 0.5s ease-in-out;
+}
+
+@keyframes neon-glow {
+  0% {
+    box-shadow: 0 0 5px #25D366, 0 0 10px #25D366, 0 0 20px #25D366;
+  }
+  50% {
+    box-shadow: 0 0 10px #25D366, 0 0 20px #25D366, 0 0 40px #25D366;
+  }
+  100% {
+    box-shadow: 0 0 5px #25D366, 0 0 10px #25D366, 0 0 20px #25D366;
+  }
+}
+
+.neon-glow {
+  box-shadow: 0 0 15px rgba(37, 211, 102, 0.9),
+              0 0 30px rgba(37, 211, 102, 0.6),
+              0 0 45px rgba(37, 211, 102, 0.4);
+}
+
+.animate-spin-slow {
+          animation: spin 2s linear infinite;
+        }
+        
+        .animate-spin-reverse {
+          animation: spin-reverse 1.5s linear infinite;
+        }
+        
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        
+        @keyframes spin-reverse {
+          from { transform: rotate(360deg); }
+          to { transform: rotate(0deg); }
+        }
+
+/* shake animation for product cards */
+@keyframes shake-cta {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-2px); }
+  20%, 40%, 60%, 80% { transform: translateX(2px); }
+}
+
+.shake-button {
+  animation: shake-cta 0.5s ease-in-out;
+  animation-iteration-count: 1;
+  animation-delay: 5s;
+  animation-fill-mode: both;
+}
+
+.shake-button:hover {
+  animation: none;
+}
+
+/* Re-trigger every 5 seconds */
+@keyframes shake-repeat {
+  0% { animation-name: shake-cta; }
+}
+
+@keyframes shimmer {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: drop-shadow(0 0 0px #facc15);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.15);
+    filter: drop-shadow(0 0 4px #facc15);
+  }
+}
+
+.star-animate {
+  animation: shimmer 2.5s ease-in-out infinite;
+}
+
+model-viewer::part(default-progress-bar) {
+  background-color: #9333ea; /* Purple track */
+}
+model-viewer::part(progress-bar) {
+  background-color: #df7a06; /* Yellow progress color */
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translateY(10px); }
+  10%, 90% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(10px); }
+}
+
+.thumbnail {
+  border: 2px solid transparent;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.thumbnail:hover {
+  transform: scale(1.05);
+}
+

@@ -1,0 +1,47 @@
+const base = import.meta.env.BASE_URL;
+
+export const products = [
+  {
+    id: 'product1',
+    name: 'Upholstered Chair',
+    category: 'shoes',
+    thumbnail: '/thumbnails/product1.png',
+    modelUrl: `${base}models/chair.glb`,
+    usdz: `${base}models/chair.usdz`,
+    price: 59.99,
+    description: 'Modern upholstered chair featuring sturdy wooden legs and exceptional comfort.',
+    rating: 4,
+    reviews: 237,
+    snapTo: 'floor', 
+    related: ['product2', 'product3'],
+  },
+  {
+    id: 'product2',
+    name: "Porche 911 Targa 4s",
+    category: 'cars',
+    thumbnail: '/thumbnails/product2.png',
+    modelUrl: `${base}models/porsche.glb`,
+    usdz: `${base}models/porsche.usdz`,
+    price: 449999,
+    description: 'Sculpted precision, open-air thrill, timeless speed with effortless grace.',
+    rating: 5,
+    reviews: 2367,
+    snapTo: 'floor', 
+    related: ['product1', 'product3'],
+  },
+  {
+    id: 'product3',
+    name: 'Floor Lamp',
+    category: 'bags',
+    thumbnail: '/thumbnails/product3.png',
+    modelUrl: `${base}models/lamp.glb`,
+    usdz: `${base}models/lamp.usdz`,
+    price: 129.99,
+    description: 'Warm glow meets minimalist charm on elegantly grounded wood.',
+    rating: 3,
+    reviews: 7834,
+    snapTo: 'auto',
+    related: ['product1', 'product2'],
+  },
+];
+
